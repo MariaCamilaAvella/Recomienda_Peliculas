@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recomienda una película</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #1f2a44; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .tarjeta { background: white; padding: 30px; border-radius: 12px; width: 320px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    h1 { margin-top: 0; font-size: 1.5rem; color: #1f2a44; }
+    input { width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 1rem; }
+    button { width: 100%; padding: 12px; background: #f2b134; border: 0; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+    button:hover { background: #e0a020; }
+    #respuesta { margin-bottom: 0; color: #1f6b4a; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="tarjeta">
+    <h1>Recomienda una película</h1>
+    <input id="nombre" placeholder="Tu nombre">
+    <input id="pelicula" placeholder="Película">
+    <button onclick="enviar()">Enviar</button>
+    <p id="respuesta"></p>
+  </div>
+
+  <script>
+    async function enviar() {
+      const res = await fetch("http://localhost:3000/api/recomendaciones", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre: nombre.value, pelicula: pelicula.value }),
+      });
+      respuesta.textContent = (await res.json()).mensaje;
+    }
+  </script>
+</body>
+</html>
